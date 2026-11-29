@@ -715,3 +715,17 @@ is required where the license says so; CC0 and public-domain sources need none.
 - **Photographer:** [Priscilla Du Preez](https://unsplash.com/@artographybyp) (via Wikimedia Commons Unsplash CC0 archive)
 - **License:** [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 - **Files:** `pre-edit/vintage_poster.webp` → `post-edit/vintage_poster.webp` (preset `vintage_poster`, title `MY MUSIC`; post-edit includes the 7% off-white frame, so it is 820×820)
+
+## `soft_matte_print`
+
+- **Photograph:** [Solo traveler enjoying in Saralpara, Assam](https://commons.wikimedia.org/wiki/File:Solo_traveler_enjoying_in_Saralpara,_Assam.jpg)
+- **Photographer:** Inu Etc (via Wikimedia Commons)
+- **License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- **Files:** `pre-edit/soft_matte_print.webp` → `post-edit/soft_matte_print.webp` (preset `soft_matte_print`)
+
+## `hollow_title_coral`
+
+- **Photograph:** [Woman in orange sport jacket (Unsplash)](https://commons.wikimedia.org/wiki/File:Woman_in_orange_sport_jacket_(Unsplash).jpg)
+- **Photographer:** A# U# (@ah_uh on Unsplash, via Wikimedia Commons Unsplash CC0 archive)
+- **License:** [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+- **Files:** `pre-edit/hollow_title_coral.webp` → `post-edit/hollow_title_coral.webp` (preset `hollow_title_coral`, title `WANDER`)

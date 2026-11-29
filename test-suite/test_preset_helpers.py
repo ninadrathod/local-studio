@@ -2783,3 +2783,52 @@ def test_draw_text_widens_near_zero_width_spaces() -> None:
         assert F._widen_narrow_spaces("LEVEL UP", font, 100) == "LEVEL UP"
     # Single words are untouched too.
     assert F._widen_narrow_spaces("MIDNIGHT", neon, 100) == "MIDNIGHT"
+
+
+def test_draw_text_fill_opacity_zero_draws_outline_only() -> None:
+    base = Image.new("RGB", (400, 200), (40, 120, 200))
+    params = dict(text="HI", color=[255, 214, 0], font_style="poster", font_size_ratio=0.6,
+                  stroke_ratio=0.02, stroke_color=[0, 0, 0], scale_y=1.2)
+    filled = F.draw_text(base, **params).convert("RGB")
+    hollow = F.draw_text(base, fill_opacity=0, **params).convert("RGB")
+    # Same layout: wherever the hollow copy shows ink (the stroke), the filled one has ink too.
+    ring = [xy for xy in ((x, y) for x in range(400) for y in range(200)) if hollow.getpixel(xy) == (0, 0, 0)]
+    assert ring
+    assert all(filled.getpixel(xy) != (40, 120, 200) for xy in ring)
+    # Letter bodies (yellow in the filled copy) stay the untouched background in the hollow copy.
+    body = [xy for xy in ((x, y) for x in range(400) for y in range(200)) if filled.getpixel(xy) == (255, 214, 0)]
+    assert body
+    assert all(hollow.getpixel(xy) == (40, 120, 200) for xy in body)
+    assert hollow.getpixel((0, 0)) == (40, 120, 200)
+
+
+def test_draw_text_fill_opacity_without_layering_keeps_image_opaque() -> None:
+    base = Image.new("RGB", (300, 120), (90, 90, 90))
+    out = F.draw_text(base, text="AB", font_size_ratio=0.5, stroke_ratio=0.02, fill_opacity=0)
+    assert out.getchannel("A").getextrema() == (255, 255)
+
+
+def test_draw_text_rejects_bad_fill_opacity() -> None:
+    base = Image.new("RGB", (100, 100))
+    for bad in (-0.1, 1.5, float("nan")):
+        with pytest.raises(ValueError):
+            F.draw_text(base, text="A", fill_opacity=bad)
+
+
+def test_condensed_font_style_loads_bundled_bebas() -> None:
+    font = F._load_font(80, "condensed")
+    assert "Bebas" in " ".join(font.getname())
+
+
+def test_hollow_title_coral_outline_matches_filled_title() -> None:
+    steps = load_preset(PRESETS / "hollow_title_coral.json")["steps"]
+    texts = [s for s in steps if s["filter"] == "draw_text"]
+    assert len(texts) == 2
+    hollow, filled = texts
+    assert hollow["fill_opacity"] == 0 and 0 < filled["fill_opacity"] < 1
+    # Same layout params, so the hollow copy lines up exactly over the filled one.
+    shared = {k: v for k, v in hollow.items() if k not in ("as", "fill_opacity")}
+    assert shared == {k: v for k, v in filled.items() if k not in ("as", "fill_opacity")}
+    assert all(s.get("text") == "$text" for s in texts)
+    clip = next(s for s in steps if s["filter"] == "clip_to")
+    assert clip == {"filter": "clip_to", "on": hollow["as"], "around": "subject"}

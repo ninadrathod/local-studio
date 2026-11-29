@@ -1,0 +1,108 @@
+{
+  "name": "hollow_title_coral",
+  "label": "Hollow title: coral",
+  "description": "Cool, muted grade with teals gently boosted and other colours pulled back; a large coral Bebas title (90% opacity, soft drop shadow) with a thin charcoal border across the lower third, filled over the background and hollow (outline only) where it crosses the subject.",
+  "ar": "non-square",
+  "text_input": "yes",
+  "default_text": "WANDER",
+  "text_character_limit": 12,
+  "steps": [
+    {
+      "filter": "color_grade",
+      "on": "image",
+      "temperature": -0.1,
+      "exposure": -0.1,
+      "contrast": 0.1,
+      "black_lift": 0.03
+    },
+    {
+      "filter": "selective_color",
+      "on": "image",
+      "hue": "teal",
+      "width": 40,
+      "saturation": 1.35,
+      "lightness": 0.04,
+      "others": 0.55
+    },
+    {
+      "filter": "extract_subject",
+      "on": "image",
+      "as": "subject",
+      "bg_as": "cutout_bg",
+      "single_subject": true
+    },
+    {
+      "filter": "draw_text",
+      "on": "image",
+      "text": "$text",
+      "color": [
+        252,
+        98,
+        78
+      ],
+      "font_style": "condensed",
+      "uppercase": true,
+      "font_size_ratio": 0.4,
+      "max_width_ratio": 0.94,
+      "center_x": 0.5,
+      "center_y": 0.78,
+      "stroke_ratio": 0.0045,
+      "stroke_color": [
+        22,
+        22,
+        26
+      ],
+      "as": "outline",
+      "fill_opacity": 0,
+      "shadow_ratio": 0.012,
+      "shadow_color": [
+        10,
+        12,
+        16
+      ],
+      "shadow_opacity": 0.6
+    },
+    {
+      "filter": "draw_text",
+      "on": "image",
+      "text": "$text",
+      "color": [
+        252,
+        98,
+        78
+      ],
+      "font_style": "condensed",
+      "uppercase": true,
+      "font_size_ratio": 0.4,
+      "max_width_ratio": 0.94,
+      "center_x": 0.5,
+      "center_y": 0.78,
+      "stroke_ratio": 0.0045,
+      "stroke_color": [
+        22,
+        22,
+        26
+      ],
+      "as": "plain",
+      "shadow_ratio": 0.012,
+      "shadow_color": [
+        10,
+        12,
+        16
+      ],
+      "shadow_opacity": 0.6,
+      "fill_opacity": 0.9
+    },
+    {
+      "filter": "clip_to",
+      "on": "outline",
+      "around": "subject"
+    },
+    {
+      "filter": "composite",
+      "base": "plain",
+      "overlay": "outline",
+      "as": "image"
+    }
+  ]
+}

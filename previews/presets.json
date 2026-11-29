@@ -1,5 +1,23 @@
 [
   {
+    "preset_name": "hollow_title_coral",
+    "ar": "non-square",
+    "text_input": "yes",
+    "default_text": "WANDER",
+    "text_character_limit": 12,
+    "pre_edit_image": "previews/pre-edit/hollow_title_coral.webp",
+    "post_edit_image": "previews/post-edit/hollow_title_coral.webp"
+  },
+  {
+    "preset_name": "soft_matte_print",
+    "ar": "non-square",
+    "text_input": "no",
+    "default_text": "",
+    "text_character_limit": 0,
+    "pre_edit_image": "previews/pre-edit/soft_matte_print.webp",
+    "post_edit_image": "previews/post-edit/soft_matte_print.webp"
+  },
+  {
     "preset_name": "vintage_poster",
     "ar": "non-square",
     "text_input": "yes",
@@ -108,33 +126,6 @@
     "post_edit_image": "previews/post-edit/da_vinci_wings.webp"
   },
   {
-    "preset_name": "inventors_notebook",
-    "ar": "non-square",
-    "text_input": "no",
-    "default_text": "",
-    "text_character_limit": 0,
-    "pre_edit_image": "previews/pre-edit/inventors_notebook.webp",
-    "post_edit_image": "previews/post-edit/inventors_notebook.webp"
-  },
-  {
-    "preset_name": "vitruvian_study",
-    "ar": "non-square",
-    "text_input": "no",
-    "default_text": "",
-    "text_character_limit": 0,
-    "pre_edit_image": "previews/pre-edit/vitruvian_study.webp",
-    "post_edit_image": "previews/post-edit/vitruvian_study.webp"
-  },
-  {
-    "preset_name": "codex_blueprint",
-    "ar": "non-square",
-    "text_input": "no",
-    "default_text": "",
-    "text_character_limit": 0,
-    "pre_edit_image": "previews/pre-edit/codex_blueprint.webp",
-    "post_edit_image": "previews/post-edit/codex_blueprint.webp"
-  },
-  {
     "preset_name": "codex_chalk_sepia",
     "ar": "non-square",
     "text_input": "no",
@@ -198,24 +189,6 @@
     "post_edit_image": "previews/post-edit/graffiti_sticker_slap.webp"
   },
   {
-    "preset_name": "graffiti_throwup_masthead",
-    "ar": "non-square",
-    "text_input": "yes",
-    "default_text": "OUR BLOCK",
-    "text_character_limit": 16,
-    "pre_edit_image": "previews/pre-edit/graffiti_throwup_masthead.webp",
-    "post_edit_image": "previews/post-edit/graffiti_throwup_masthead.webp"
-  },
-  {
-    "preset_name": "graffiti_drip_column",
-    "ar": "non-square",
-    "text_input": "yes",
-    "default_text": "STAY REAL",
-    "text_character_limit": 16,
-    "pre_edit_image": "previews/pre-edit/graffiti_drip_column.webp",
-    "post_edit_image": "previews/post-edit/graffiti_drip_column.webp"
-  },
-  {
     "preset_name": "pop_art_panel",
     "ar": "non-square",
     "text_input": "yes",
@@ -259,15 +232,6 @@
     "text_character_limit": 14,
     "pre_edit_image": "previews/pre-edit/synthwave_sun.webp",
     "post_edit_image": "previews/post-edit/synthwave_sun.webp"
-  },
-  {
-    "preset_name": "instax_sky_flash",
-    "ar": "non-square",
-    "text_input": "yes",
-    "default_text": "",
-    "text_character_limit": 24,
-    "pre_edit_image": "previews/pre-edit/instax_sky_flash.webp",
-    "post_edit_image": "previews/post-edit/instax_sky_flash.webp"
   },
   {
     "preset_name": "instax_monochrome",
@@ -531,15 +495,6 @@
     "post_edit_image": "previews/post-edit/marker_frame_doodle.webp"
   },
   {
-    "preset_name": "velvet_ticket_title",
-    "ar": "non-square",
-    "text_input": "yes",
-    "default_text": "TITLE",
-    "text_character_limit": 16,
-    "pre_edit_image": "previews/pre-edit/velvet_ticket_title.webp",
-    "post_edit_image": "previews/post-edit/velvet_ticket_title.webp"
-  },
-  {
     "preset_name": "art_deco_marquee",
     "ar": "non-square",
     "text_input": "yes",
@@ -556,15 +511,6 @@
     "text_character_limit": 16,
     "pre_edit_image": "previews/pre-edit/retrowave_neon_title.webp",
     "post_edit_image": "previews/post-edit/retrowave_neon_title.webp"
-  },
-  {
-    "preset_name": "wanted_stencil_title",
-    "ar": "non-square",
-    "text_input": "yes",
-    "default_text": "TITLE",
-    "text_character_limit": 16,
-    "pre_edit_image": "previews/pre-edit/wanted_stencil_title.webp",
-    "post_edit_image": "previews/post-edit/wanted_stencil_title.webp"
   },
   {
     "preset_name": "mission_passed_title",
