@@ -77,7 +77,7 @@ def test_seed_default_presets_is_idempotent(tmp_path: Path) -> None:
     init_db(db)
     first = seed_default_presets(db_path=db)
     second = seed_default_presets(db_path=db)
-    assert len(first) == 99
+    assert len(first) == 93
     names = {row["preset_name"] for row in first}
     assert names == {
         "bw_bg_glowing_subject",
@@ -116,10 +116,8 @@ def test_seed_default_presets_is_idempotent(tmp_path: Path) -> None:
         "brush_script_poster",
         "neon_nights_script",
         "mission_passed_title",
-        "wanted_stencil_title",
         "retrowave_neon_title",
         "art_deco_marquee",
-        "velvet_ticket_title",
         "marker_frame_doodle",
         "sunny_sketchbook_doodle",
         "neon_doodle_nights",
@@ -149,14 +147,11 @@ def test_seed_default_presets_is_idempotent(tmp_path: Path) -> None:
         "instax_square_sunny",
         "instax_wide_cool",
         "instax_monochrome",
-        "instax_sky_flash",
         "synthwave_sun",
         "diamond_editorial",
         "word_wall_poster",
         "neon_frame_sign",
         "pop_art_panel",
-        "graffiti_drip_column",
-        "graffiti_throwup_masthead",
         "graffiti_sticker_slap",
         "graffiti_outline_mural",
         "graffiti_outline_tower",
@@ -164,9 +159,6 @@ def test_seed_default_presets_is_idempotent(tmp_path: Path) -> None:
         "twirl_vortex",
         "liquid_spill",
         "codex_chalk_sepia",
-        "codex_blueprint",
-        "vitruvian_study",
-        "inventors_notebook",
         "da_vinci_wings",
         "amber_teal_gel",
         "ice_gel_orange",
@@ -179,6 +171,8 @@ def test_seed_default_presets_is_idempotent(tmp_path: Path) -> None:
         "classic_slide_64",
         "expired_film",
         "vintage_poster",
+        "soft_matte_print",
+        "hollow_title_coral",
     }
     by_name = {row["preset_name"]: row for row in first}
     assert by_name["bw_bg_glowing_subject"]["ar"] == "non-square"
@@ -201,7 +195,11 @@ def test_seed_default_presets_is_idempotent(tmp_path: Path) -> None:
     assert by_name["vintage_poster"]["text_input"] == "yes"
     assert by_name["vintage_poster"]["default_text"] == "MY MUSIC"
     assert by_name["vintage_poster"]["text_character_limit"] == 20
-    for name in ("instax_mini_classic", "instax_square_sunny", "instax_wide_cool", "instax_monochrome", "instax_sky_flash"):
+    assert by_name["hollow_title_coral"]["ar"] == "non-square"
+    assert by_name["hollow_title_coral"]["text_input"] == "yes"
+    assert by_name["hollow_title_coral"]["default_text"] == "WANDER"
+    assert by_name["hollow_title_coral"]["text_character_limit"] == 12
+    for name in ("instax_mini_classic", "instax_square_sunny", "instax_wide_cool", "instax_monochrome"):
         assert by_name[name]["ar"] == "non-square"
         assert by_name[name]["text_input"] == "yes"
         assert by_name[name]["default_text"] == ""
@@ -212,8 +210,6 @@ def test_seed_default_presets_is_idempotent(tmp_path: Path) -> None:
         ("word_wall_poster", "GOOD VIBES", 16),
         ("neon_frame_sign", "after dark", 16),
         ("pop_art_panel", "POW! WHAT NOW?", 20),
-        ("graffiti_drip_column", "STAY REAL", 16),
-        ("graffiti_throwup_masthead", "OUR BLOCK", 16),
         ("graffiti_sticker_slap", "KEEP IT REAL", 16),
         ("graffiti_outline_mural", "DREAM BIG", 16),
         ("graffiti_outline_tower", "HUSTLE", 16),
@@ -267,9 +263,6 @@ def test_seed_default_presets_is_idempotent(tmp_path: Path) -> None:
         "twirl_vortex",
         "liquid_spill",
         "codex_chalk_sepia",
-        "codex_blueprint",
-        "vitruvian_study",
-        "inventors_notebook",
         "da_vinci_wings",
         "amber_teal_gel",
         "ice_gel_orange",
@@ -281,6 +274,7 @@ def test_seed_default_presets_is_idempotent(tmp_path: Path) -> None:
         "green_cast_film",
         "classic_slide_64",
         "expired_film",
+        "soft_matte_print",
     ):
         assert by_name[name]["ar"] == "non-square"
         assert by_name[name]["text_input"] == "no"
@@ -288,6 +282,8 @@ def test_seed_default_presets_is_idempotent(tmp_path: Path) -> None:
     assert second == []
     names_in_order = [row["preset_name"] for row in list_presets(db_path=db)]
     assert names_in_order == [
+        "hollow_title_coral",
+        "soft_matte_print",
         "vintage_poster",
         "expired_film",
         "classic_slide_64",
@@ -300,9 +296,6 @@ def test_seed_default_presets_is_idempotent(tmp_path: Path) -> None:
         "ice_gel_orange",
         "amber_teal_gel",
         "da_vinci_wings",
-        "inventors_notebook",
-        "vitruvian_study",
-        "codex_blueprint",
         "codex_chalk_sepia",
         "liquid_spill",
         "twirl_vortex",
@@ -310,14 +303,11 @@ def test_seed_default_presets_is_idempotent(tmp_path: Path) -> None:
         "graffiti_outline_tower",
         "graffiti_outline_mural",
         "graffiti_sticker_slap",
-        "graffiti_throwup_masthead",
-        "graffiti_drip_column",
         "pop_art_panel",
         "neon_frame_sign",
         "word_wall_poster",
         "diamond_editorial",
         "synthwave_sun",
-        "instax_sky_flash",
         "instax_monochrome",
         "instax_wide_cool",
         "instax_square_sunny",
@@ -347,10 +337,8 @@ def test_seed_default_presets_is_idempotent(tmp_path: Path) -> None:
         "neon_doodle_nights",
         "sunny_sketchbook_doodle",
         "marker_frame_doodle",
-        "velvet_ticket_title",
         "art_deco_marquee",
         "retrowave_neon_title",
-        "wanted_stencil_title",
         "mission_passed_title",
         "neon_nights_script",
         "brush_script_poster",
@@ -389,7 +377,7 @@ def test_seed_default_presets_is_idempotent(tmp_path: Path) -> None:
         "bw_bg_glowing_subject",
     ]
     popular = list_popular(db_path=db)
-    assert len(popular) == 99
+    assert len(popular) == 93
     assert all(row["used_count"] == 0 for row in popular)
 
 
@@ -445,10 +433,8 @@ def test_seed_default_presets_syncs_text_fields(tmp_path: Path) -> None:
         "brush_script_poster",
         "neon_nights_script",
         "mission_passed_title",
-        "wanted_stencil_title",
         "retrowave_neon_title",
         "art_deco_marquee",
-        "velvet_ticket_title",
         "marker_frame_doodle",
         "sunny_sketchbook_doodle",
         "neon_doodle_nights",
@@ -478,14 +464,11 @@ def test_seed_default_presets_syncs_text_fields(tmp_path: Path) -> None:
         "instax_square_sunny",
         "instax_wide_cool",
         "instax_monochrome",
-        "instax_sky_flash",
         "synthwave_sun",
         "diamond_editorial",
         "word_wall_poster",
         "neon_frame_sign",
         "pop_art_panel",
-        "graffiti_drip_column",
-        "graffiti_throwup_masthead",
         "graffiti_sticker_slap",
         "graffiti_outline_mural",
         "graffiti_outline_tower",
@@ -493,9 +476,6 @@ def test_seed_default_presets_syncs_text_fields(tmp_path: Path) -> None:
         "twirl_vortex",
         "liquid_spill",
         "codex_chalk_sepia",
-        "codex_blueprint",
-        "vitruvian_study",
-        "inventors_notebook",
         "da_vinci_wings",
         "amber_teal_gel",
         "ice_gel_orange",
@@ -508,6 +488,8 @@ def test_seed_default_presets_syncs_text_fields(tmp_path: Path) -> None:
         "classic_slide_64",
         "expired_film",
         "vintage_poster",
+        "soft_matte_print",
+        "hollow_title_coral",
     ]
     synced =get_preset_by_name("bw_bg_glowing_subject", db_path=db)
     assert synced is not None
@@ -756,7 +738,18 @@ def test_init_db_creates_missing_parent_dir(tmp_path: Path) -> None:
 def test_seed_skips_and_removes_disabled_presets(tmp_path: Path) -> None:
     from database.db_ops import DISABLED_PRESETS
 
-    assert {"water_ripple", "squiggle_wave"} <= DISABLED_PRESETS
+    assert {
+        "water_ripple",
+        "squiggle_wave",
+        "graffiti_throwup_masthead",
+        "graffiti_drip_column",
+        "instax_sky_flash",
+        "velvet_ticket_title",
+        "wanted_stencil_title",
+        "inventors_notebook",
+        "vitruvian_study",
+        "codex_blueprint",
+    } <= DISABLED_PRESETS
     db = tmp_path / "presets.db"
     init_db(db)
     # An install seeded before the presets were disabled still has their rows.

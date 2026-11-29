@@ -28,7 +28,20 @@ MAX_PRESET_TEXT_CHARS = 200
 # removing the name here), but they are never seeded and any live row — with its
 # popular count — is removed on the next start. Also drop their gallery entries
 # from previews/presets.json while disabled.
-DISABLED_PRESETS = frozenset({"water_ripple", "squiggle_wave"})
+DISABLED_PRESETS = frozenset(
+    {
+        "water_ripple",
+        "squiggle_wave",
+        "graffiti_throwup_masthead",
+        "graffiti_drip_column",
+        "instax_sky_flash",
+        "velvet_ticket_title",
+        "wanted_stencil_title",
+        "inventors_notebook",
+        "vitruvian_study",
+        "codex_blueprint",
+    }
+)
 
 
 def get_connection(db_path: Path = DB_PATH) -> sqlite3.Connection:
@@ -2932,6 +2945,73 @@ def seed_default_presets(*, db_path: Path = DB_PATH) -> list[dict[str, Any]]:
             "text_input": "yes",
             "default_text": "MY MUSIC",
             "text_character_limit": 20,
+        },
+        {
+            "preset_name": "soft_matte_print",
+            "preset_path": "backend/presets/soft_matte_print.json",
+            "keywords": [
+                "print",
+                "photo print",
+                "physical print",
+                "matte",
+                "soft light",
+                "soft",
+                "cream",
+                "pigment",
+                "paper",
+                "grain",
+                "film",
+                "analog",
+                "vintage",
+                "faded",
+                "muted",
+                "gentle",
+                "bloom",
+                "diffused",
+                "lab print",
+                "nostalgic",
+                "warm",
+            ],
+            "ar": "non-square",
+            "text_input": "no",
+            "default_text": "",
+            "text_character_limit": 0,
+        },
+        {
+            "preset_name": "hollow_title_coral",
+            "preset_path": "backend/presets/hollow_title_coral.json",
+            "keywords": [
+                "title",
+                "text",
+                "headline",
+                "hollow text",
+                "outline text",
+                "see-through",
+                "cutout",
+                "subject",
+                "portrait",
+                "coral",
+                "teal",
+                "poster",
+                "magazine",
+                "cover",
+                "editorial",
+                "bebas",
+                "typography",
+                "bold",
+                "modern",
+                "slick",
+                "minimal",
+                "pop",
+                "color boost",
+                "instagram",
+                "travel",
+                "album cover",
+            ],
+            "ar": "non-square",
+            "text_input": "yes",
+            "default_text": "WANDER",
+            "text_character_limit": 12,
         },
     ]
     created: list[dict[str, Any]] = []

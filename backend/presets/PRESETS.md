@@ -51,7 +51,7 @@ Only one apply-preset job runs at a time; concurrent extras get HTTP **503**.
 
 - **Disable:** add its name to `DISABLED_PRESETS` in `backend/database/db_ops.py` and remove its object from `previews/presets.json`. Keep the preset JSON, seed entry, gallery images and credits. On the next start `seed_default_presets()` skips it and deletes any live row (its `popular` count goes with it via `ON DELETE CASCADE`), so search, popular and `POST /api/apply-preset` no longer offer it. Mark its section here as disabled.
 - **Re-enable:** remove the name from `DISABLED_PRESETS`, put its object back in `previews/presets.json`, and drop the "disabled" note here. It is re-seeded on the next start (with a fresh `used_count` of 0).
-- Disabled now: `water_ripple`, `squiggle_wave`.
+- Disabled now: `water_ripple`, `squiggle_wave`, `graffiti_throwup_masthead`, `graffiti_drip_column`, `instax_sky_flash`, `velvet_ticket_title`, `wanted_stencil_title`, `inventors_notebook`, `vitruvian_study`, `codex_blueprint`.
 
 ## Shipped presets
 
@@ -300,7 +300,10 @@ Ten poster looks: subject cut out (`single_subject: true`) → one colour family
 - **Steps:** `extract_subject` → night `color_grade` (exposure −0.8) → `selective_color` blue → `draw_text` gold [255, 200, 40] with black stroke (stroke_ratio 0.01), `font_style: bold_display`, `angle` −4, `scale_y` 1.5 → `composite` → grain
 - **File:** `backend/presets/mission_passed_title.json`
 
-#### `wanted_stencil_title` — Wanted stencil title
+#### `wanted_stencil_title` — Wanted stencil title (disabled)
+
+> **Disabled** (listed in `DISABLED_PRESETS` in `backend/database/db_ops.py`): not seeded, removed from live DBs on start, and left out of `previews/presets.json`. The JSON, seed entry and gallery images stay so it can be switched back on.
+
 
 - **Steps:** `extract_subject` → dark `color_grade` (exposure −0.9) → `selective_color` red (others 0.25) → `draw_text` red with black stroke, `font_style: stencil`, `scale_y` 1.6 → `composite` → `halation` → grain
 - **File:** `backend/presets/wanted_stencil_title.json`
@@ -315,7 +318,10 @@ Ten poster looks: subject cut out (`single_subject: true`) → one colour family
 - **Steps:** `extract_subject` → teal night `color_grade` → `selective_color` teal → `draw_text` gold [255, 195, 60], `font_style: marquee` (caps only), `box: double` (box_ratio 0.004, box_pad_ratio 0.03) → `composite` → warm `halation` → grain
 - **File:** `backend/presets/art_deco_marquee.json`
 
-#### `velvet_ticket_title` — Velvet ticket title
+#### `velvet_ticket_title` — Velvet ticket title (disabled)
+
+> **Disabled** (listed in `DISABLED_PRESETS` in `backend/database/db_ops.py`): not seeded, removed from live DBs on start, and left out of `previews/presets.json`. The JSON, seed entry and gallery images stay so it can be switched back on.
+
 
 - **Steps:** `extract_subject` → sunset `color_grade` (magenta / orange split) → `selective_color` magenta → `draw_text` cream, `font_style: signature`, `box: double` in gold [235, 190, 90], box_radius_ratio 0.03, `angle` −3 → `composite` → `vignette` → grain
 - **File:** `backend/presets/velvet_ticket_title.json`
@@ -526,6 +532,23 @@ Five professional film-stock looks driven by per-channel RGB curves (`tone_curve
 - **Text opacity pattern:** `draw_text` has no opacity; draw onto a copy (`"as": "titled"`) and `blend` it back with `opacity`.
 - **File:** `backend/presets/vintage_poster.json`
 
+### Photo print
+
+#### `soft_matte_print` — Soft matte print
+
+- **Idea:** a physical print of the photo: softened light (lower contrast, matte black lift, rolled-off highlights, a light bloom) and uniform pigmentation — an even cream paper/dye wash with fine print grain and no blotchy stains. `ar: non-square`, `text_input: no`, no HD.
+- **Steps:** `color_grade` (temperature 0.08, contrast -0.15, black_lift 0.08, white_rolloff 0.6, saturation 0.85) → `bloom` (threshold 0.65, radius_ratio 0.03, amount 0.22) → `paper_texture` (color [240, 228, 205], tint 0.18, grain 0.05, stains 0, fade 0.05, `seed: "auto"`)
+- **File:** `backend/presets/soft_matte_print.json`
+
+### Hollow titles
+
+#### `hollow_title_coral` — Hollow title: coral
+
+- **Idea:** a cool, muted grade with teals gently boosted and other colours pulled back, so the coral title is the one warm accent; a large coral title (Bebas Neue caps, 90% opacity, soft drop shadow) with a thin charcoal border across the lower third. Over the background the letters are filled; where they cross the subject they turn hollow — just the charcoal outline, the subject showing through. `ar: non-square`, `text_input: yes`, default `WANDER`, limit **12**, no HD.
+- **Steps:** `color_grade` (temperature -0.1, exposure -0.1, contrast 0.1, black_lift 0.03) → `selective_color` (teal, width 40, saturation 1.35, lightness 0.04, others 0.55) → `extract_subject` (`single_subject`; only its alpha is used) → `draw_text` `$text` as `outline` (`condensed`, uppercase, color [252, 98, 78], font_size_ratio 0.4, max_width_ratio 0.94, centre 0.5 / 0.78, stroke_ratio 0.0045 [22, 22, 26], shadow_ratio 0.012 [10, 12, 16] at 0.6, `fill_opacity: 0`) → the same `draw_text` as `plain` with `fill_opacity: 0.9` → `clip_to` `outline` around `subject` → `composite` `outline` over `plain`
+- **Hollow-over-subject pattern:** draw the title twice with identical layout params — once filled, once with `fill_opacity: 0` — clip the hollow copy to the subject and composite it over the filled one.
+- **File:** `backend/presets/hollow_title_coral.json`
+
 ### Subject spotlights
 
 #### `red_halo_spotlight` — Red halo spotlight
@@ -614,7 +637,10 @@ Five instant-print looks. Each crops the photo to its real Instax film shape wit
 - **Steps:** `crop_aspect` [46, 62] → `grayscale` → `color_grade` (exposure 0.05, contrast 0.2, black_lift 0.04, white_rolloff 0.4, split 0.15, cool shadows [90, 95, 105] / warm-white highlights [250, 248, 242]) → `vignette` 0.2 → grain 0.06 → off-white Mini card → caption (0.13 / 0.095)
 - **File:** `backend/presets/instax_monochrome.json`
 
-#### `instax_sky_flash` — Instax sky flash
+#### `instax_sky_flash` — Instax sky flash (disabled)
+
+> **Disabled** (listed in `DISABLED_PRESETS` in `backend/database/db_ops.py`): not seeded, removed from live DBs on start, and left out of `previews/presets.json`. The JSON, seed entry and gallery images stay so it can be switched back on.
+
 
 - **Steps:** `crop_aspect` [46, 62] → punchy flash `color_grade` (temperature 0.05, exposure 0.2, contrast 0.25, white_rolloff 0.35, saturation 1.1, vibrance 0.15) → flash-falloff `vignette` (0.3, midpoint 0.4) → grain 0.04 → sky-blue [176, 212, 238] Mini card → caption (0.13 / 0.095)
 - **File:** `backend/presets/instax_sky_flash.json`
@@ -658,12 +684,18 @@ Five poster-style overlays that pair a shape with the user's text. All extract t
 
 Five street-graffiti looks inspired by Indian hip-hop street posters (original artwork, no copied titles): the subject is cut out (`single_subject: true`) and stands in front of a wall painted with the user's text as graffiti plus street doodles (crown, arrows, stars, bolts). No spray-paint splatter in this set. All are `ar: non-square`, `text_input: yes` (limit **16**), no HD, seeded via `seed_default_presets()` / setup. Fonts are bundled OFL graffiti styles: `graffiti` (Sedgwick Ave Display), `wet_paint` (Rubik Wet Paint), `spray` (Rubik Spray Paint). Hollow outline lettering is built from existing steps: an empty layer (`draw_shape` with `clear: true` placed off-frame) gets the text with a stroke, a second gets the plain text, and `clip_to` with `invert: true` keeps only the ring.
 
-#### `graffiti_drip_column` — Graffiti drip column
+#### `graffiti_drip_column` — Graffiti drip column (disabled)
+
+> **Disabled** (listed in `DISABLED_PRESETS` in `backend/database/db_ops.py`): not seeded, removed from live DBs on start, and left out of `previews/presets.json`. The JSON, seed entry and gallery images stay so it can be switched back on.
+
 
 - **Idea:** Text runs up the left edge as a dripping neon-green `wet_paint` piece with a pink 3-D shadow (`angle` 90, `center_x` ≈ 0.11), on a darkened muted wall; white crown, arrow, stars and a pink bolt on the right. The text appears only in this title. Default `STAY REAL`.
 - **File:** `backend/presets/graffiti_drip_column.json`
 
-#### `graffiti_throwup_masthead` — Graffiti throw-up masthead
+#### `graffiti_throwup_masthead` — Graffiti throw-up masthead (disabled)
+
+> **Disabled** (listed in `DISABLED_PRESETS` in `backend/database/db_ops.py`): not seeded, removed from live DBs on start, and left out of `previews/presets.json`. The JSON, seed entry and gallery images stay so it can be switched back on.
+
 
 - **Idea:** A huge full-width white `spray` throw-up with a thick black outline and red shadow across the top (`center_y` 0.13, `max_width_ratio` 1.0), small `graffiti` tags of the text in the lower corners, a crown and dots, on a saturated posterised wall. Default `OUR BLOCK`.
 - **File:** `backend/presets/graffiti_throwup_masthead.json`
@@ -694,19 +726,28 @@ Five notebook-page looks inspired by Leonardo da Vinci's codices: rough mirror-w
 - **Steps:** `extract_subject` → `grayscale` + sepia `tone_curve` + `paper_texture` on background → `codex_doodle` (white chalk [248, 240, 222]) `notes` top-left, `aerial_screw` top-right, `pulley` bottom-left, `notes` left → sepia subject → `composite` → light `paper_texture` → brown `vignette`
 - **File:** `backend/presets/codex_chalk_sepia.json`
 
-#### `codex_blueprint` — Codex blueprint
+#### `codex_blueprint` — Codex blueprint (disabled)
+
+> **Disabled** (listed in `DISABLED_PRESETS` in `backend/database/db_ops.py`): not seeded, removed from live DBs on start, and left out of `previews/presets.json`. The JSON, seed entry and gallery images stay so it can be switched back on.
+
 
 - **Idea:** Subject in full colour over blue-grey prepared paper; white-chalk parachute and optics (eye + lens) studies, notes.
 - **Steps:** `extract_subject` → `grayscale` + blue-grey duotone `tone_curve` + `paper_texture` [204, 212, 218] on background → `codex_doodle` (white chalk) `parachute`, `optics`, two `notes` → `composite`
 - **File:** `backend/presets/codex_blueprint.json`
 
-#### `vitruvian_study` — Vitruvian study
+#### `vitruvian_study` — Vitruvian study (disabled)
+
+> **Disabled** (listed in `DISABLED_PRESETS` in `backend/database/db_ops.py`): not seeded, removed from live DBs on start, and left out of `previews/presets.json`. The JSON, seed entry and gallery images stay so it can be switched back on.
+
 
 - **Idea:** Rose (red-chalk) paper background with a blue-black Vitruvian circle-and-square sized to the subject, a proportion scale and notes.
 - **Steps:** `extract_subject` → `grayscale` + rose duotone `tone_curve` + `paper_texture` [232, 196, 180] on background → `codex_doodle` (ink [26, 34, 68]) `vitruvian` (`anchor: subject`, `subject_fit` 1.12, `max_size` 1.0), `proportion` right, `notes` top-left → `composite`
 - **File:** `backend/presets/vitruvian_study.json`
 
-#### `inventors_notebook` — Inventor's notebook
+#### `inventors_notebook` — Inventor's notebook (disabled)
+
+> **Disabled** (listed in `DISABLED_PRESETS` in `backend/database/db_ops.py`): not seeded, removed from live DBs on start, and left out of `previews/presets.json`. The JSON, seed entry and gallery images stay so it can be switched back on.
+
 
 - **Idea:** The photo pasted onto a sage-green notebook page with sepia margin notes and gear, geometry and wing sketches. No cutout.
 - **Steps:** light `paper_texture` → `place_on_canvas` (margins [0.06, 0.06, 0.42, 0.42] — a square photo gives a square page, [206, 212, 182]) → `paper_texture` → `codex_doodle` (sepia) `notes` + `gears` + `geometry` in the right margin, `notes` + `wing` along the bottom (explicit `x` / `y`)
@@ -766,7 +807,7 @@ Five notebook-page looks inspired by Leonardo da Vinci's codices: rough mirror-w
 | `chromatic_aberration` | Radial lens fringing: red scaled out, green half, blue fixed, so colour edges split more toward the corners (no border) | `on`, `amount` (fraction of size, ≤ 0.05) |
 | `blur` | Gaussian blur by `radius_ratio` × short side; large radii run on a shrunken copy (flat cost). RGBA blurs with premultiplied alpha (no dark edges toward transparency). `exclude` names a layer (e.g. `subject`) whose alpha, grown by `exclude_grow`, gets zero weight, so the blurred background fills the cut-out hole from its surroundings | `on`, `radius_ratio`, `exclude` (layer name), `exclude_grow` (fraction of short side; default 0.004) |
 | `selective_color` | Push one colour family (HSV hue band) and optionally mute the rest; near-greys get little weight; numpy in ≤ 1 MP strips | `on`, `hue` (degrees, name `red`/`orange`/`yellow`/`green`/`cyan`/`teal`/`blue`/`purple`/`magenta`/`pink`, or [r,g,b]), `width` (band half-width, degrees), `saturation` (in-band ×), `lightness` (in-band lift 0–1), `others` (out-of-band saturation ×; 0 = grey), `pull` (0–1, rotate in-band hues toward the target) |
-| `draw_text` | Paint a string onto a layer | `on`, `text` (`$text` / `$datetime` / `$date` / `$time` — stamps use the photo's EXIF capture time, else now), `font_size`, `color`/`rgb`, `align` (`center`/`top`/`bottom`/`top_left`/`top_right`/`bottom_left`/`bottom_right`), `font_style` (`sans`/`flow`/`stamp` — bold mono date imprint; poster styles `poster` (Impact → bundled Anton), `brush` (Brush Script → bundled Yellowtail), `slab`, `signature`, `scribble` (bundled Nanum Pen Script, loose felt-pen handwriting), graffiti styles `graffiti` (Sedgwick Ave Display) / `wet_paint` (Rubik Wet Paint, dripping) / `spray` (Rubik Spray Paint), `bold_display`, `stencil`, caps-only `neon_lines` / `marquee`), `font_path` (optional TTF/OTF/TTC; overrides `font_style`), `margin`, `x`, `y`, `stroke_width` (px), or `font_size_ratio` / `margin_ratio` / `stroke_ratio` (fractions of the short side — prefer these); too-wide text shrinks to fit. Poster extras: `scale_y` (vertical stretch), `angle` (tilt, degrees), `glow_ratio` (≤ 0.05) / `glow_color` (neon halo, fixed brightness), `box` (`frame`/`double`/`corners`/`label`) with `box_color`, `box_fill` ([r,g,b(,a)]), `box_ratio`, `box_pad_ratio`, `box_radius_ratio` — the box stretches, tilts and glows with the text. Placement extras: `center_x` / `center_y` (fractions of width / height, together) centre the finished block on a point — e.g. inside a `draw_shape` badge or along an edge with `angle: 90`; `max_width_ratio` (0.05–1, default 0.9 of the width) caps the text width before it shrinks; `uppercase: true` renders the text in capitals. Shadow: `shadow_ratio` (blur radius, fraction of the short side, ≤ 0.05), `shadow_color` (default near-black), `shadow_opacity` (0–1, default 0.5) — a soft multiplied shadow that darkens bright backdrops under the text without a hard outline |
+| `draw_text` | Paint a string onto a layer | `on`, `text` (`$text` / `$datetime` / `$date` / `$time` — stamps use the photo's EXIF capture time, else now), `font_size`, `color`/`rgb`, `align` (`center`/`top`/`bottom`/`top_left`/`top_right`/`bottom_left`/`bottom_right`), `font_style` (`sans`/`flow`/`stamp` — bold mono date imprint; poster styles `poster` (Impact → bundled Anton), `brush` (Brush Script → bundled Yellowtail), `slab`, `signature`, `scribble` (bundled Nanum Pen Script, loose felt-pen handwriting), graffiti styles `graffiti` (Sedgwick Ave Display) / `wet_paint` (Rubik Wet Paint, dripping) / `spray` (Rubik Spray Paint), `bold_display`, `condensed` (bundled Bebas Neue, tall condensed caps), `stencil`, caps-only `neon_lines` / `marquee`), `font_path` (optional TTF/OTF/TTC; overrides `font_style`), `margin`, `x`, `y`, `stroke_width` (px), or `font_size_ratio` / `margin_ratio` / `stroke_ratio` (fractions of the short side — prefer these); too-wide text shrinks to fit. Poster extras: `scale_y` (vertical stretch), `angle` (tilt, degrees), `glow_ratio` (≤ 0.05) / `glow_color` (neon halo, fixed brightness), `box` (`frame`/`double`/`corners`/`label`) with `box_color`, `box_fill` ([r,g,b(,a)]), `box_ratio`, `box_pad_ratio`, `box_radius_ratio` — the box stretches, tilts and glows with the text. Placement extras: `center_x` / `center_y` (fractions of width / height, together) centre the finished block on a point — e.g. inside a `draw_shape` badge or along an edge with `angle: 90`; `max_width_ratio` (0.05–1, default 0.9 of the width) caps the text width before it shrinks; `uppercase: true` renders the text in capitals. Shadow: `shadow_ratio` (blur radius, fraction of the short side, ≤ 0.05), `shadow_color` (default near-black), `shadow_opacity` (0–1, default 0.5) — a soft multiplied shadow that darkens bright backdrops under the text without a hard outline. `fill_opacity` (0–1, default 1) sets the letter-body opacity; with a stroke, `0` gives hollow outline-only letters (layout is identical to the filled copy, so the two line up exactly) |
 
 Layers are named images in memory. Typical keys: `image`, `subject`, `background`.
 

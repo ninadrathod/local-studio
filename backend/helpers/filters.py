@@ -95,6 +95,8 @@ _DISPLAY_FONT_CANDIDATES: dict[str, tuple[str, ...]] = {
     # Loose felt-pen handwriting (Nanum Pen Script, OFL) for scribbled notes.
     "scribble": (_bundled("NanumPenScript-Regular.ttf"),),
     "bold_display": (_bundled("PassionOne-Bold.ttf"),),
+    # Tall condensed caps (Bebas Neue, OFL) for clean, modern headline titles.
+    "condensed": (_bundled("BebasNeue-Regular.ttf"),),
     "stencil": (_bundled("BlackOpsOne-Regular.ttf"),),
     # Monoton and Bungee only have capitals: lowercase input renders as caps.
     "neon_lines": (_bundled("Monoton-Regular.ttf"),),
@@ -3815,11 +3817,17 @@ def draw_text(
     shadow_ratio: float = 0.0,
     shadow_color: Sequence[int] | None = None,
     shadow_opacity: float = 0.5,
+    fill_opacity: float = 1.0,
 ) -> Image.Image:
     """
     Draw `text` onto an image.
 
     `uppercase: true` renders the text in capitals whatever the user typed.
+
+    `fill_opacity` (0–1, default 1) sets the opacity of the letter bodies; with
+    a stroke, `0` draws hollow outline-only lettering (the image shows through
+    each letter inside its stroke). Letters always use the same layout, so an
+    outline-only copy lines up exactly with a filled one of the same params.
 
     `shadow_ratio` (blur radius, fraction of the short side, capped at 0.05)
     adds a soft shadow in `shadow_color` (default near-black) at
@@ -3864,7 +3872,10 @@ def draw_text(
 
     canvas = _as_rgba(image)
     tint = _rgb_tint(color, rgb, (255, 255, 255))
-    fill_rgba = (*tint, 255)
+    fill_alpha = float(fill_opacity)
+    if not math.isfinite(fill_alpha) or not 0.0 <= fill_alpha <= 1.0:
+        raise ValueError("fill_opacity must be between 0 and 1")
+    fill_rgba = (*tint, int(round(fill_alpha * 255)))
     stroke = int(round(_ratio_px(stroke_ratio, canvas.size, stroke_width, 1.0 if stroke_ratio else 0.0)))
     stroke_fill = None
     if stroke > 0:
@@ -3934,7 +3945,15 @@ def draw_text(
         shadow = 0.0
     shadow_rgb = _rgb_tint(shadow_color, None, (20, 16, 12))
     layered = (
-        stretch != 1.0 or bool(angle) or glow > 0 or shadow > 0 or frame is not None or centre is not None
+        stretch != 1.0
+        or bool(angle)
+        or glow > 0
+        or shadow > 0
+        or frame is not None
+        or centre is not None
+        # A see-through fill must be drawn on its own layer and composited:
+        # drawn straight onto the canvas it would punch holes in the image.
+        or fill_rgba[3] < 255
     )
     xy = (int(x), int(y)) if x is not None and y is not None else None
 
